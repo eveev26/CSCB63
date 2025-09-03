@@ -1,0 +1,1085 @@
+\documentclass{exam}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[margin=1in]{geometry}
+\usepackage{amsfonts}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{forest}
+\usepackage{tikz-qtree}
+\usepackage{listings}
+
+\title{CSCB63 - Assignment 1}
+\author{Ivy Chen}
+\date{February 7, 2025}
+
+\begin{document}
+\printanswers
+\tikzset{every tree node/.style={minimum width=2em,draw,circle},
+         blank/.style={draw=none},
+         edge from parent/.style=
+         {draw,edge from parent path={(\tikzparentnode) -- (\tikzchildnode)}},
+         level distance=1.5cm}
+\lstset{basicstyle=\ttfamily, frame=single, breaklines=true}
+
+\section*{Question 1}
+ Prove or disprove each of the following using the definitions of Big-oh / Big-omega / Big-theta
+\begin{questions}
+\question  $9n^2+5n-17\in \Theta(n^2)$
+\begin{solutionorbox}[2in]
+\\ WTP: $\exists b \in \mathbb{R}^+, \exists c \in \mathbb{R}^+, \exists n_0 \in \mathbb{N}, \forall n \in \mathbb{N}, n \geq n_0 \implies 0 \leq b \cdot n^2 \leq 9n^2 + 5n-17 \leq c \cdot n^2$ \\
+Pick $b=9, b\in \mathbb{R}^+, c=14, c \in \mathbb{R}^+, n_0=17, n_0\in\mathbb{N}$ \\
+Let $n\in \mathbb{N}, n \leq n_0$ be arbitrary 
+\begin{flalign*}
+\text{Then } 9n^2+5n-17 &\leq 9n^2 + 5n \\
+                        &\leq 9n^2+5n^2 \text{ since $n\geq n_0 =17$} \\
+                        &= 14n^2 \\
+                        &= c \cdot n^2 
+                        &&\nonumber
+\end{flalign*}
+\begin{flalign*}
+\text{Also } 9n^2+5n-17 &\geq 9n^2 + 5n -n \text{ since }n \geq n_0 = 17 \\
+                        &= 9n^2 + 4n \\
+                        &\geq 9n^2 \\
+                        &= b \cdot n^2 \textbf{ since $9n^2 > 0$ and $n\geq n_0=17 >0$}
+                        &&\\\nonumber
+\end{flalign*}
+$\therefore \exists b \in \mathbb{R}^+, \exists c \in \mathbb{R}^+, \exists n_0 \in \mathbb{N}, \forall n \in \mathbb{N}, n \geq n_0 \implies 0 \leq b \cdot n^2 \leq 9n^2 + 5n-17 \leq c \cdot n^2$, which means that $9n^2+5n-17\in \Theta(n^2)$ by definition of Big-Theta
+\end{solutionorbox}
+
+\question $nlog(n) \in O(n^2)$
+\begin{solutionorbox}[2in]
+\\ WTP: $\exists c \in \mathbb{R}^+, \exists n_0 \in \mathbb{N}, \forall n \in \mathbb{N}, n \geq n_0 \implies nlog(n) \leq c \cdot n^2$ \\
+Pick $c=1, c \in \mathbb{R}^+, n_0=2, n_0\in\mathbb{N}$ \\
+Let $n\in \mathbb{N}, n \leq n_0$ be arbitrary 
+\begin{flalign*}
+\text{Then } nlog(n) &\leq n \cdot n \text{ since } n \geq n_0 = 2 \\
+                    &= n^2 \\
+                    &= 1 \cdot n^2 \\
+                    &= c \cdot n^2
+                        &&\nonumber
+\end{flalign*}
+$\exists c \in \mathbb{R}^+, \exists n_0 \in \mathbb{N}, \forall n \in \mathbb{N}, n \geq n_0 \implies nlog(n) \leq c \cdot n^2$, which means that  $nlog(n) \in O(n^2)$ by definition of Big-O
+\end{solutionorbox}
+
+\question $n^2 \in O(nlog(n))$
+\begin{solutionorbox}[2in]
+\\Suppose to the contrary, assume that $n^2 \in O(nlog(n))$ \\
+Then by the definition of Big-O, $\exists c \in \mathbb{R}^+, \exists n_0 \in \mathbb{N}, \forall n \in \mathbb{N}, n \geq n_0 \implies n^2 \leq c \cdot nlog(n)$ \\
+Let $n\in \mathbb{N}, n \leq n_0$ be arbitrary \\
+\begin{flalign*}
+\text{Then we have } n^2 \leq c \cdot nlog(n) &\implies n \leq c\cdot log(n) \\
+                        &\implies n \leq c \cdot \sqrt{n} \text{ since for base 10, $log(n) \leq \sqrt{n}, \forall n \in \mathbb{N}$} \\
+                        &\implies \sqrt{n} \leq c \\
+                        &\implies n \leq c^2
+                        &&\nonumber
+\end{flalign*}
+The inequality $n \leq c^2$ should hold for all $n \in \mathbb{N}$, but if we let $n = max (n_0, c^2 + 1)$, there will be a contradiction \\
+Therefore, our supposition must be wrong and $n^2 \not\in O(nlog(n))$
+\end{solutionorbox}
+
+\question $log(n^{2025} + n + 1) \in O(log(n))$
+\begin{solutionorbox}[2in]
+\\ WTP: $\exists c \in \mathbb{R}^+, \exists n_0 \in \mathbb{N}, \forall n \in \mathbb{N}, n \geq n_0 \implies log(n^{2025} + n + 1) \leq c \cdot log(n)$ \\
+Pick $c=2026, c \in \mathbb{R}^+, n_0=11, n_0\in\mathbb{N}$ \\
+Let $n\in \mathbb{N}, n \leq n_0$ be arbitrary 
+\begin{flalign*}
+\text{Then } log(n^{2025} + n + 1) &\leq log(n^{2025} + n^{2025} + n^{2025}) \text{ since $n\leq n_0 = 11$} \\
+            &= log(3n^{2025}) \\
+            &= log(3) + log(n^{2025}) \\
+            &\leq 1 + 2025 \cdot log(n) \text{by log prop. and since $log(3) < 1$} \\
+            &\leq log(n) + 2025 \cdot log(n) \text{ since $n\leq n_0 = 11$} \\
+            &= 2026 \cdot log(n)
+                        &&\nonumber
+\end{flalign*}
+$\exists c \in \mathbb{R}^+, \exists n_0 \in \mathbb{N}, \forall n \in \mathbb{N}, n \geq n_0 \implies log(n^{2025} + n + 1) \leq c \cdot log(n)$, which means that $log(n^{2025} + n + 1) \in O(log(n))$ by definition of Big-O
+\end{solutionorbox}
+
+\question $(n+1)! \in O(n!)$
+\begin{solutionorbox}[2in]
+\\Suppose to the contrary, assume that $(n+1)! \in O(n!)$ \\
+Then by the definition of Big-O, $\exists c \in \mathbb{R}^+, \exists n_0 \in \mathbb{N}, \forall n \in \mathbb{N}, n \geq n_0 \implies (n+1)! \leq c \cdot n!$ \\
+Let $n\in \mathbb{N}, n \leq n_0$ be arbitrary \\
+\begin{flalign*}
+\text{Then we have } (n+1)! \leq c \cdot n! &\implies (n+1)\cdot n \cdot (n-1) \cdot \ldots \cdot 1 \leq c \cdot n \cdot (n-1) \cdot \ldots \cdot 1 \\
+            &\implies n+1 \leq c \\
+            &\implies n \leq c-1
+                        &&\nonumber
+\end{flalign*}
+The inequality $n \leq c-1$ should hold for all $n \in \mathbb{N}$, but if we let $n = max (n_0, c)$, there will be a contradiction \\
+Therefore, our supposition must be wrong and  $(n+1)! \not\in O(n!)$
+\end{solutionorbox}
+\end{questions}
+
+\pagebreak
+\section*{Question 2}
+ Prove or disprove each of the following using the definitions of Big-oh / Big-omega / Big-theta
+ \begin{questions}
+     \question If $f \not \in O(g)$, then $g \in O(f)$, for every $f, g: \mathbb{N} \rightarrow \mathbb{R}^+$
+    \begin{solutionorbox}
+        \\ We will be disproving by counter-example \\
+        Let $f(n) = sin(n)$ and $g(n) = cos(n)$ \\
+        We know that $f \not\in O(g)$ from the proof below: \\
+        Suppose to the contrary, assume that $f \in O(g)$ \\
+        Then by the definition of Big-O, $\exists c \in \mathbb{R}^+, \exists n_0 \in \mathbb{N}, \forall n \in \mathbb{N}, n \geq n_0 \implies f \leq c \cdot g$ \\
+        Let $n\in \mathbb{N}, n \leq n_0$ be arbitrary
+        \begin{flalign*}
+        \text{Then we have }  f \leq c \cdot g &\implies sin(n) \leq c \cdot cos(n)
+                                &&\nonumber
+        \end{flalign*}
+        The inequality $sin(n) \leq c \cdot cos(n)$ should hold for all $n \in \mathbb{N}$, but if we let $n = max (\frac{\pi}{2} + 2\pi n_0, \frac{\pi}{2} + 2\pi c)$, there will be a contradiction \\
+        Therefore, our supposition must be wrong and  $f \not \in O(g)$ \\\\
+        Since now we know that $f \not \in O(g)$, we will also prove that $g \not \in O(f)$
+        Suppose to the contrary, assume that $g \in O(f)$ \\
+        Then by the definition of Big-O, $\exists c \in \mathbb{R}^+, \exists n_0 \in \mathbb{N}, \forall n \in \mathbb{N}, n \geq n_0 \implies g \leq c \cdot f$ \\
+        Let $n\in \mathbb{N}, n \leq n_0$ be arbitrary
+        \begin{flalign*}
+        \text{Then we have }  g \leq f \cdot g &\implies cos(n) \leq c \cdot sin(n)
+                                &&\nonumber
+        \end{flalign*}
+        The inequality $cos(n) \leq c \cdot sin(n)$ should hold for all $n \in \mathbb{N}$, but if we let $n = max (0 + 2\pi n_0, 0 + 2\pi c)$, there will be a contradiction \\
+        Therefore, our supposition must be wrong and  $g \not \in O(f)$ \\\\
+        We have now proved by counter-example that if $f \not \in O(g)$, then it does not mean that $g \in O(f)$
+        
+    \end{solutionorbox}
+     
+     \question If $f_1 \in O(g_1)$ and $f_2 \in O(g_2)$, then $f_1 + f_2 \in O(g_1 + g_2)$, for every $f_1, f_2, g_1, g_2:  \mathbb{N} \rightarrow \mathbb{R}^+$. Note that we write $f_1 + f_2$ to denote the function $f(n) = f_1(n) + f_2(n)$
+    \begin{solutionorbox}[2in]
+    \\Suppose $f_1 \in O(g_1)$ and $f_2 \in O(g_2)$ \\
+    Then $\exists c_1 \in \mathbb{R}^+, \exists n_1 \in \mathbb{N}, \forall n \in \mathbb{N}, n \geq n_1 \implies f_1 \leq c_1 \cdot g_1$ and \\
+    $\exists c_2 \in \mathbb{R}^+, \exists n_2 \in \mathbb{N}, \forall n \in \mathbb{N}, n \geq n_1 \implies f_1 \leq c_2 \cdot g_2$ \\
+    WTP: $\exists c \in \mathbb{R}^+, \exists n_0 \in \mathbb{N}, \forall n \in \mathbb{N}, n \geq n_0 \implies f_1 + f_2 \leq c \cdot (g_1 + g_2)$ \\
+    Let $c=\text{max}(c_1, c_2), c \in \mathbb{R}^+$ and $n_0=\text{max}(n_1, n_2), n_0 \in \mathbb{N}$ \\
+    Let $n\in \mathbb{N}, n \geq n_0$ be arbitrary
+    \begin{flalign*}
+    \text{Consider }f_1 + f_2 &\leq c_1 \cdot (g_1 + g+2) \\
+                            &\leq c_1 \cdot g_1 + c_1 \cdot g_2 \\
+                            &\leq \text{max}(c_1, c_2) \cdot g_1 + \text{max}(c_1, c_2) \cdot g_2 \\
+                            &\leq \text{max}(c_1, c_2)(g_1, g_2) \\
+                            &= c \cdot (g_1 + g_2)
+                            &&\nonumber
+    \end{flalign*}
+    $\exists c \in \mathbb{R}^+, \exists n_0 \in \mathbb{N}, \forall n \in \mathbb{N}, n \geq n_0 \implies f_1 + f_2 \leq c \cdot (g_1 + g_2)$, which means that $f_1 + f_2 \in O(g_1 + g_2)$ by definition of Big-O
+    \end{solutionorbox}
+     
+     \question If $f \in O(g)$, then $2^f \in O(2^g)$. Note that we write $2^f$ to denote the function $h(n)=2^{f(n)}$
+    \begin{solutionorbox} [2in] 
+        \\ We will disprove by counter-example \\
+        Let $f(n) = 2n$ and $g(n) = n$ \\
+        We know that $f \in O(g)$ from the proof below: \\
+        WTP: $\exists c \in \mathbb{R}^+, \exists n_0 \in \mathbb{N}, \forall n \in \mathbb{N}, n \geq n_0 \implies f \leq c \cdot g$ \\
+        Pick $c=3, c \in \mathbb{R}^+, n_0=1, n_0\in\mathbb{N}$ \\
+        Let $n\in \mathbb{N}, n \leq n_0$ be arbitrary 
+        \begin{flalign*}
+        \text{Then } f &= 2n \\
+                        & \leq 3n \text{ since $n \geq n_0 = 1$} \\
+                        &= 3 \cdot n \\
+                        &= c \cdot g
+                                &&\nonumber
+        \end{flalign*}
+        $\exists c \in \mathbb{R}^+, \exists n_0 \in \mathbb{N}, \forall n \in \mathbb{N}, n \geq n_0 \implies f \leq c \cdot g$, which means that  $f \in O(g)$ by definition of Big-O \\\\
+        However, this does not mean that $2^f \in O(2^g)$ \\
+        Suppose to the contrary, assume that $2^f \in O(2^g)$ \\
+        Then by the definition of Big-O, $\exists c \in \mathbb{R}^+, \exists n_0 \in \mathbb{N}, \forall n \in \mathbb{N}, n \geq n_0 \implies 2^f \leq c \cdot 2^g$ \\
+        Let $n\in \mathbb{N}, n \leq n_0$ be arbitrary
+        \begin{flalign*}
+        \text{Then we have }  2^f \leq c \cdot 2^g &\implies 2^{2n} \leq c \cdot 2^{n} \\
+                    &\implies \frac{2^{2n}}{2^n} \leq c \\
+                    &\implies 2^{2n-n} \leq c \\
+                    &\implies 2^n \leq c \\
+                    &\implies n \leq log_2(c)
+                                &&\nonumber
+        \end{flalign*}
+        The inequality $n \leq log_2(c)$ should hold for all $n \in \mathbb{N}$, but if we let $n = max (n_0, log_2(c) + 1)$, there will be a contradiction \\
+        Therefore, our supposition must be wrong and  $2^f \not \in O(2^g)$ \\\\
+        We have now prove by counter-example that if $f \in O(g)$, it does not mean that $2^f \in O(2^g)$
+        
+    \end{solutionorbox}
+     
+     \question If $f\in \Omega (g) $ and $g \in \Omega (h)$, then $f \in \Omega (h)$
+     \begin{solutionorbox}[2in]
+    \\Suppose $f \in \Omega(g)$ and $g \in \Omega(h)$ \\
+    Then $\exists b_1 \in \mathbb{R}^+, \exists n_1 \in \mathbb{N}, \forall n \in \mathbb{N}, n \geq n_1 \implies 0 \leq b_1 \cdot g \leq f$ and \\
+    $\exists b_2 \in \mathbb{R}^+, \exists n_2 \in \mathbb{N}, \forall n \in \mathbb{N}, n \geq n_2 \implies 0 \leq b_2 \cdot h \leq g$ \\
+    WTP: $\exists b \in \mathbb{R}^+, \exists n_0 \in \mathbb{N}, \forall n \in \mathbb{N}, n \geq n_0 \implies 0 \leq b \cdot h \leq f$ \\
+    Let $b=b_1 \cdot b_2, b \in \mathbb{R}^+$ and $n_0=\text{max}(n_1, n_2), n_0 \in \mathbb{N}$ \\
+    Let $n\in \mathbb{N}, n \geq n_0$ be arbitrary
+    \begin{flalign*}
+    \text{Consider } 0 \leq b_1 \cdot g \leq f &\implies 0 \leq b_1 \cdot b_2 \cdot h \leq f \\
+                        &\implies 0\leq b \cdot h \leq f
+                            &&\nonumber
+    \end{flalign*}
+    $\exists b \in \mathbb{R}^+, \exists n_0 \in \mathbb{N}, \forall n \in \mathbb{N}, n \geq n_0 \implies 0 \leq b \cdot h \leq f$, which means that $f \in \Omega (h)$ by definition of Big-Omega
+                        
+    \end{solutionorbox}
+     
+ \end{questions}
+
+\pagebreak
+\section*{Question 3}
+ Show the AVL trees resulting from performing the requested sequence of operations. Whenever a rotation is
+ required, indicate the type of rotation used and what node it applies to. Whenever a double rotation is required,
+ show the intermediate step (i.e., show the result after each of the single rotations) \\\\
+ On an initially empty tree, show each step of inserting the keys 9, 10, 12, 14, 3, 34, 19, 37, 20, in this
+ order
+\begin{questions}
+\question Insert 9
+\begin{solutionorbox}[2in]
+\\
+\begin{align*}
+    \begin{forest}
+      for tree={circle, draw, minimum size=1.2em}  
+      [9]  % Single node with value 9
+    \end{forest}
+\end{align*}
+\end{solutionorbox}
+
+\question Insert 10
+\begin{solutionorbox}[2in]
+    \\
+    \begin{align*}
+        \begin{tikzpicture}
+\Tree
+[.9     
+    \edge[blank]; \node[blank]{};
+    [.10 
+    \edge[blank]; \node[blank]{};
+    \edge[blank]; \node[blank]{};
+    ]
+]
+\end{tikzpicture}
+    \end{align*}
+\end{solutionorbox}
+
+\question Insert 12
+\begin{solutionorbox}[2in]
+    \\
+    \begin{align*}
+        \begin{tikzpicture}
+\Tree
+[.9     
+    \edge[blank]; \node[blank]{};
+    [.10 
+    \edge[blank]; \node[blank]{};
+        [.12
+        \edge[blank]; \node[blank]{};
+        \edge[blank]; \node[blank]{};
+        ]
+    ]
+]
+\end{tikzpicture}
+    \end{align*}
+Single counter-clockwise rotation on node 9\\
+$\implies$
+\begin{align*}
+        \begin{tikzpicture}
+\Tree
+[.10     
+     [.9 
+    \edge[blank]; \node[blank]{};
+    \edge[blank]; \node[blank]{};
+    ]
+    [.12 
+    \edge[blank]; \node[blank]{};
+    \edge[blank]; \node[blank]{};
+    ]
+]
+\end{tikzpicture}
+    \end{align*}
+\end{solutionorbox}
+
+\question Insert 14
+\begin{solutionorbox}[2in]
+    \\
+    \begin{align*}
+        \begin{tikzpicture}
+\Tree
+[.10     
+     [.9 
+    \edge[blank]; \node[blank]{};
+    \edge[blank]; \node[blank]{};
+    ]
+    [.12 
+    \edge[blank]; \node[blank]{};
+        [.14
+         \edge[blank]; \node[blank]{};
+        \edge[blank]; \node[blank]{};
+        ]
+    ]
+]
+\end{tikzpicture}
+    \end{align*}
+\end{solutionorbox}
+
+\question Insert 3
+\begin{solutionorbox}[2in]
+    \\
+    \begin{align*}
+        \begin{tikzpicture}
+\Tree
+[.10     
+     [.9 
+        [.3
+            \edge[blank]; \node[blank]{};
+            \edge[blank]; \node[blank]{};
+        ]
+    \edge[blank]; \node[blank]{};
+    ]
+    [.12 
+    \edge[blank]; \node[blank]{};
+        [.14
+         \edge[blank]; \node[blank]{};
+        \edge[blank]; \node[blank]{};
+        ]
+    ]
+]
+\end{tikzpicture}
+    \end{align*}
+\end{solutionorbox}
+
+\question Insert 34
+\begin{solutionorbox}[2in]
+    \\
+    \begin{align*}
+        \begin{tikzpicture}
+\Tree
+[.10     
+     [.9 
+        [.3
+            \edge[blank]; \node[blank]{};
+            \edge[blank]; \node[blank]{};
+        ]
+    \edge[blank]; \node[blank]{};
+    ]
+    [.12 
+    \edge[blank]; \node[blank]{};
+        [.14
+         \edge[blank]; \node[blank]{};
+            [.34
+                \edge[blank]; \node[blank]{};
+                \edge[blank]; \node[blank]{};
+            ]
+        ]
+    ]
+]
+\end{tikzpicture}
+    \end{align*}
+
+Single counter-clockwise rotation on node 12 \\
+$\implies$
+\begin{align*}
+        \begin{tikzpicture}
+\Tree
+[.10     
+     [.9 
+        [.3
+            \edge[blank]; \node[blank]{};
+            \edge[blank]; \node[blank]{};
+        ]
+    \edge[blank]; \node[blank]{};
+    ]
+    [.14 
+        [.12
+            \edge[blank]; \node[blank]{};
+            \edge[blank]; \node[blank]{};
+        ]
+        [.34
+            \edge[blank]; \node[blank]{};
+            \edge[blank]; \node[blank]{};
+        ]
+    ]
+]
+\end{tikzpicture}
+    \end{align*}
+\end{solutionorbox}
+
+\question Insert 19
+\begin{solutionorbox}[2in]
+    \\
+    \begin{align*}
+        \begin{tikzpicture}
+\Tree
+[.10     
+     [.9 
+        [.3
+            \edge[blank]; \node[blank]{};
+            \edge[blank]; \node[blank]{};
+        ]
+    \edge[blank]; \node[blank]{};
+    ]
+    [.14 
+        [.12
+            \edge[blank]; \node[blank]{};
+            \edge[blank]; \node[blank]{};
+        ]
+        [.34
+            [.19
+                \edge[blank]; \node[blank]{};
+                \edge[blank]; \node[blank]{};
+            ]
+            \edge[blank]; \node[blank]{};
+        ]
+    ]
+]
+\end{tikzpicture}
+    \end{align*}
+\end{solutionorbox}
+
+
+\question Insert 37
+\begin{solutionorbox}[2in]
+    \\
+    \begin{align*}
+        \begin{tikzpicture}
+\Tree
+[.10     
+     [.9 
+        [.3
+            \edge[blank]; \node[blank]{};
+            \edge[blank]; \node[blank]{};
+        ]
+    \edge[blank]; \node[blank]{};
+    ]
+    [.14 
+        [.12
+            \edge[blank]; \node[blank]{};
+            \edge[blank]; \node[blank]{};
+        ]
+        [.34
+            [.19
+                \edge[blank]; \node[blank]{};
+                \edge[blank]; \node[blank]{};
+            ]
+            [.37
+                \edge[blank]; \node[blank]{};
+                \edge[blank]; \node[blank]{};
+            ]
+        ]
+    ]
+]
+\end{tikzpicture}
+    \end{align*}
+\end{solutionorbox}
+
+\question Insert 20
+\begin{solutionorbox}[2in]
+    \\
+    \begin{align*}
+        \begin{tikzpicture}
+\Tree
+[.10     
+     [.9 
+        [.3
+            \edge[blank]; \node[blank]{};
+            \edge[blank]; \node[blank]{};
+        ]
+    \edge[blank]; \node[blank]{};
+    ]
+    [.14 
+        [.12
+            \edge[blank]; \node[blank]{};
+            \edge[blank]; \node[blank]{};
+        ]
+        [.34
+            [.19
+                \edge[blank]; \node[blank]{};
+                [.20
+                    \edge[blank]; \node[blank]{};
+                    \edge[blank]; \node[blank]{};
+                ]
+            ]
+            [.37
+                \edge[blank]; \node[blank]{};
+                \edge[blank]; \node[blank]{};
+            ]
+        ]
+    ]
+]
+\end{tikzpicture}
+    \end{align*}
+Single clockwise rotation on node 34 \\
+$\implies$
+\begin{align*}
+        \begin{tikzpicture}
+\Tree
+[.10     
+     [.9 
+        [.3
+            \edge[blank]; \node[blank]{};
+            \edge[blank]; \node[blank]{};
+        ]
+    \edge[blank]; \node[blank]{};
+    ]
+    [.14 
+        [.12
+            \edge[blank]; \node[blank]{};
+            \edge[blank]; \node[blank]{};
+        ]
+        [.19
+            \edge[blank]; \node[blank]{};
+            [.34
+                [.20
+                    \edge[blank]; \node[blank]{};
+                    \edge[blank]; \node[blank]{};
+                ]
+                [.37
+                    \edge[blank]; \node[blank]{};
+                    \edge[blank]; \node[blank]{};
+                ]
+            ]
+        ]
+    ]
+]
+\end{tikzpicture}
+    \end{align*}
+
+Single counter-clockwise rotation on node 14 \\
+$\implies$
+\begin{align*}
+        \begin{tikzpicture}
+\Tree
+[.10     
+     [.9 
+        [.3
+            \edge[blank]; \node[blank]{};
+            \edge[blank]; \node[blank]{};
+        ]
+    \edge[blank]; \node[blank]{};
+    ]
+    [.19 
+        [.14
+            [.12
+                \edge[blank]; \node[blank]{};
+                \edge[blank]; \node[blank]{};
+            ]
+            \edge[blank]; \node[blank]{};
+        ]
+        [.34
+            [.20
+                \edge[blank]; \node[blank]{};
+                \edge[blank]; \node[blank]{};
+            ]
+            [.37
+                \edge[blank]; \node[blank]{};
+                \edge[blank]; \node[blank]{};
+            ]
+        ]
+    ]
+]
+\end{tikzpicture}
+    \end{align*}
+
+\end{solutionorbox}
+
+\end{questions}
+
+On the tree shown below, show each step of deleting the keys 2, 11, 12, 13, in this order.
+
+\begin{align*}
+        \begin{tikzpicture}
+\Tree
+[.8     
+     [.5
+        [.2
+            [.1
+                [.0
+                    \edge[blank]; \node[blank]{};
+                    \edge[blank]; \node[blank]{};
+                ]
+                \edge[blank]; \node[blank]{};
+            ]
+            [.4
+                [.3
+                    \edge[blank]; \node[blank]{};
+                    \edge[blank]; \node[blank]{};
+                ]
+                \edge[blank]; \node[blank]{};
+            ]
+        ]
+        [.7
+            [.6
+                \edge[blank]; \node[blank]{};
+                \edge[blank]; \node[blank]{};
+            ]
+            \edge[blank]; \node[blank]{};
+        ]
+     ]
+     [.11
+        [.10
+            [.9
+                \edge[blank]; \node[blank]{};
+                \edge[blank]; \node[blank]{};
+            ]
+            \edge[blank]; \node[blank]{};
+        ]
+        [.13
+            [.12
+                \edge[blank]; \node[blank]{};
+                \edge[blank]; \node[blank]{};
+            ]
+            [.14
+            \edge[blank]; \node[blank]{};
+            \edge[blank]; \node[blank]{};
+            ]
+        ]
+     ]
+]
+\end{tikzpicture}
+    \end{align*}
+
+\begin{questions}
+    \question Delete 2
+    \begin{solutionorbox}[2in]
+        \\
+           \begin{align*}
+            \begin{tikzpicture}
+    \Tree
+    [.8     
+         [.5
+            [.3
+                [.1
+                    [.0
+                        \edge[blank]; \node[blank]{};
+                        \edge[blank]; \node[blank]{};
+                    ]
+                    \edge[blank]; \node[blank]{};
+                ]
+                [.4
+                    \edge[blank]; \node[blank]{};
+                    \edge[blank]; \node[blank]{};
+                ]
+            ]
+            [.7
+                [.6
+                    \edge[blank]; \node[blank]{};
+                    \edge[blank]; \node[blank]{};
+                ]
+                \edge[blank]; \node[blank]{};
+            ]
+         ]
+         [.11
+            [.10
+                [.9
+                    \edge[blank]; \node[blank]{};
+                    \edge[blank]; \node[blank]{};
+                ]
+                \edge[blank]; \node[blank]{};
+            ]
+            [.13
+                [.12
+                    \edge[blank]; \node[blank]{};
+                    \edge[blank]; \node[blank]{};
+                ]
+                [.14
+                \edge[blank]; \node[blank]{};
+                \edge[blank]; \node[blank]{};
+                ]
+            ]
+         ]
+    ]
+    \end{tikzpicture}
+        \end{align*}
+    \end{solutionorbox}
+    
+    \question Delete 11
+    \begin{solutionorbox}[2in]
+        \\
+           \begin{align*}
+            \begin{tikzpicture}
+    \Tree
+    [.8     
+         [.5
+            [.3
+                [.1
+                    [.0
+                        \edge[blank]; \node[blank]{};
+                        \edge[blank]; \node[blank]{};
+                    ]
+                    \edge[blank]; \node[blank]{};
+                ]
+                [.4
+                    \edge[blank]; \node[blank]{};
+                    \edge[blank]; \node[blank]{};
+                ]
+            ]
+            [.7
+                [.6
+                    \edge[blank]; \node[blank]{};
+                    \edge[blank]; \node[blank]{};
+                ]
+                \edge[blank]; \node[blank]{};
+            ]
+         ]
+         [.12
+            [.10
+                [.9
+                    \edge[blank]; \node[blank]{};
+                    \edge[blank]; \node[blank]{};
+                ]
+                \edge[blank]; \node[blank]{};
+            ]
+            [.13
+                \edge[blank]; \node[blank]{};
+                [.14
+                \edge[blank]; \node[blank]{};
+                \edge[blank]; \node[blank]{};
+                ]
+            ]
+         ]
+    ]
+    \end{tikzpicture}
+        \end{align*}
+    \end{solutionorbox}
+    
+    \question Delete 12
+    \begin{solutionorbox}[2in]
+        \\
+           \begin{align*}
+            \begin{tikzpicture}
+    \Tree
+    [.8     
+         [.5
+            [.3
+                [.1
+                    [.0
+                        \edge[blank]; \node[blank]{};
+                        \edge[blank]; \node[blank]{};
+                    ]
+                    \edge[blank]; \node[blank]{};
+                ]
+                [.4
+                    \edge[blank]; \node[blank]{};
+                    \edge[blank]; \node[blank]{};
+                ]
+            ]
+            [.7
+                [.6
+                    \edge[blank]; \node[blank]{};
+                    \edge[blank]; \node[blank]{};
+                ]
+                \edge[blank]; \node[blank]{};
+            ]
+         ]
+         [.13
+            [.10
+                [.9
+                    \edge[blank]; \node[blank]{};
+                    \edge[blank]; \node[blank]{};
+                ]
+                \edge[blank]; \node[blank]{};
+            ]
+            [.14
+                \edge[blank]; \node[blank]{};
+                \edge[blank]; \node[blank]{};
+            ]
+         ]
+    ]
+    \end{tikzpicture}
+        \end{align*}
+    \end{solutionorbox}
+    
+    \question Delete 13
+    \begin{solutionorbox}[2in]
+        \\
+           \begin{align*}
+            \begin{tikzpicture}
+    \Tree
+    [.8     
+         [.5
+            [.3
+                [.1
+                    [.0
+                        \edge[blank]; \node[blank]{};
+                        \edge[blank]; \node[blank]{};
+                    ]
+                    \edge[blank]; \node[blank]{};
+                ]
+                [.4
+                    \edge[blank]; \node[blank]{};
+                    \edge[blank]; \node[blank]{};
+                ]
+            ]
+            [.7
+                [.6
+                    \edge[blank]; \node[blank]{};
+                    \edge[blank]; \node[blank]{};
+                ]
+                \edge[blank]; \node[blank]{};
+            ]
+         ]
+         [.14
+            [.10
+                [.9
+                    \edge[blank]; \node[blank]{};
+                    \edge[blank]; \node[blank]{};
+                ]
+                \edge[blank]; \node[blank]{};
+            ]
+             \edge[blank]; \node[blank]{};
+         ]
+    ]
+    \end{tikzpicture}
+        \end{align*}
+
+    Single clockwise rotation on node 14 \\
+    $\implies$
+    \begin{align*}
+            \begin{tikzpicture}
+    \Tree
+    [.8     
+         [.5
+            [.3
+                [.1
+                    [.0
+                        \edge[blank]; \node[blank]{};
+                        \edge[blank]; \node[blank]{};
+                    ]
+                    \edge[blank]; \node[blank]{};
+                ]
+                [.4
+                    \edge[blank]; \node[blank]{};
+                    \edge[blank]; \node[blank]{};
+                ]
+            ]
+            [.7
+                [.6
+                    \edge[blank]; \node[blank]{};
+                    \edge[blank]; \node[blank]{};
+                ]
+                \edge[blank]; \node[blank]{};
+            ]
+         ]
+         [.10
+            [.9
+                \edge[blank]; \node[blank]{};
+            ]
+            [.14
+                \edge[blank]; \node[blank]{};
+                \edge[blank]; \node[blank]{};
+            ]  
+         ]
+    ]
+    \end{tikzpicture}
+        \end{align*}
+
+    Single clockwise rotation on node 8 \\
+    $\implies$
+    \begin{align*}
+            \begin{tikzpicture}
+    \Tree
+    [.5     
+         [.3
+            [.1
+                [.0
+                    \edge[blank]; \node[blank]{};
+                    \edge[blank]; \node[blank]{};
+                ]
+                \edge[blank]; \node[blank]{};
+            ]
+            [.4
+                \edge[blank]; \node[blank]{};
+                \edge[blank]; \node[blank]{};
+            ]
+         ]
+         [.8
+            [.7
+                [.6
+                    \edge[blank]; \node[blank]{};
+                    \edge[blank]; \node[blank]{};
+                ]
+                \edge[blank]; \node[blank]{};
+            ]
+            [.10
+                [.9
+                    \edge[blank]; \node[blank]{};
+                    \edge[blank]; \node[blank]{};
+                ]
+                [.14
+                    \edge[blank]; \node[blank]{};
+                    \edge[blank]; \node[blank]{};
+                ]
+            ]
+         ]
+    ]
+    \end{tikzpicture}
+        \end{align*}
+    \end{solutionorbox}
+    
+\end{questions}
+
+\pagebreak
+\section*{Question 4}
+Chandra likes seeing solar eclipses! But she also has a very busy professional life. Whenever she does know in advance a window of free time, she wants to lookup whether it covers some future solar eclipse somewhere in the world from start to finish. This calls for an ADT consisting of a set S of distinct closed intervals (for future solar eclipses) and the following operations:
+\begin{itemize}
+    \item \texttt{insert(S, x, y)}: Insert interval [x,y] into the set S. This operation has no effect if [x,y] is already in S. This inserts a solar eclipse interval
+    \item \texttt{delete(S, x, y)}: Delete [x,y] from the set S. This operation has no effect if [x,y] is not in S
+    \item \texttt{eclipse(S, l, h)}: Return some interval $[x,y] \in S$ that is contained in [l,h]. If there is none, return None. This is for Chandra finding an eclipse that fits her free time [l,h]
+\end{itemize}
+For focus, we assume $x < y$ and $l < h$. \\\\
+Your task is to design a data structure to implement this ADT, such that all operations are performed in O(logn) time, where n = |S|. You will do so by augmenting our familiar AVL tree.
+\begin{questions}
+    \question Describe all information that will be stored in the nodes.
+    \begin{solutionorbox}[2in]
+        \\ Inside this ADT node, you will need to store the following information: 
+        \begin{itemize}
+            \item List[int] key = [x, y] (interval [x, y] will be stored as a key)
+            \item int min\_y (Default: y) (will represent the minimum y-value in each subtree)
+            \item int height (Default: 0)
+            \item ADT\_Node* left = (Default: NULL)
+            \item ADT\_Node* right = (Default: NULL)
+        \end{itemize}
+        \textbf{Please note that S[key][0] and S[key][1] will be referred to as S.x and S.y respectively from now on}
+    \end{solutionorbox}
+    
+    \question Provide pseudo-code for each required operation.
+    \begin{solutionorbox}[2in]    
+\noindent
+\begin{lstlisting}
+insert(S, x, y) -> ADT_Node*:
+    if S = NULL:
+        create new node with key [x, y]
+        return new node
+    else if (S.x > x) or (S.x = x and S.y > y):
+        S.left = insert(S.left, x, y)
+    else if (S.x < x) or (S.x = x and S.y < y):
+        S.right = insert(S.right, x, y)
+    update height of S (same as in AVL)
+    update_min_y(S)
+    rebalance tree (same as in AVL, but whenever you update height, also update min y)
+
+delete(S, x, y) -> ADT_Node*:
+    if S = NULL:
+        return NULL
+
+    if S.x = x and S.y = y:
+        if S.left = NULL and S.right = NULL:
+            return NULL
+        else if S.left = NULL:
+            return S.right
+        else if S.right = NULL:
+            return S.left
+        else:
+            find successor node to x and save its key (same as AVL)
+            S.right = delete(S.right, successor.x, successor.y)
+            create new_node with successor key
+            new_node.left = S.left
+            new_node.right = S.right
+            update height of new_node
+            update_min_y(new_node)
+    else if (S.x > x) or (S.x = x and S.y > y):
+        S.left = delete(S.left, x, y)
+    else if (S.x < x) or (S.x = x and S.y < y):
+        S.right = delete(S.right, x, y)
+
+    update height of S
+    update_min_y(S)
+
+eclipse(S, l, h) -> ADT_Node*:
+    if S = NULL:
+        return NULL
+    else if S.x >= l and S.y <= h:
+        return S
+    else if S.x < l or (S.x >= l and S.right.min_y <= h):
+        return eclipse(S.right, l, h)
+    else:
+        return eclipse(S.left, l, h)
+    
+\\ -------------------------
+
+\\ Helper functions
+
+update_min_y(S) -> void:
+    if S.left = NULL and S.right = NULL:
+        S.min_y = S.y
+    else if S.left = NULL:
+        S.min_y = S.right.min_y
+    else if S.right = NULL:
+        S.min_y = S.left.min_y
+    else:
+        S.min_y = min(S.left.min_y, S.right.min_y)
+    
+\end{lstlisting}
+    \end{solutionorbox}
+    
+    \question Justify why your algorithms are correct and why they achieve the required time bound
+    \begin{solutionorbox}
+        \\ \texttt{insert(S, x, y)}: \\
+        \textbf{Correctness:} WTP: $\forall n \in \mathbb{N}$, after inserting a node with the key [x, y] into an AVL tree S with $n$ nodes, S will remain an AVL with the following properties:
+        \begin{enumerate}
+            \item well-ordering 
+            \item maintains balance factor of $\pm 1$ or 0 for all nodes
+            \item correct min\_y 
+        \end{enumerate}
+        Base Case: $n=0$ \\
+        Since $n=0$, S has 0 nodes, which means S=NULL \\
+        If S=NULL, then a single new node is created and returned with the key [x, y] \\
+        This single node trivially satisfies:
+        \begin{enumerate}
+            \item well-ordering
+            \item balance factor = 0
+            \item min\_y = y
+        \end{enumerate}
+        Therefore, for $n=0$, S is still a correct AVL \\\\
+        Induction Step: \\
+        Assume that insert(S, x, y) functions correctly for any AVL tree with $n$ nodes [IH] \\
+        WTP: insert(S, x, y) is correct for any AVL tree, S, that has $n+1$ nodes \\\\
+        Consider inserting [x, y] into S \\
+        If S.x $>$ x or (S.x = x and S.y $>$ y), then recurse left, otherwise if S.x < x or (S.x = x and S.y < y), recurse right. Since by [IH], we assume that S was already well ordered to begin with, by inserting [x,y] this way, it will preserve this property. Furthermore, because there is no condition on if S.x = x and S.y = y, so duplicates are avoided. \\\\
+        While the insertion may make the tree unbalanced, a rebalanced function is called after the insertion, thereby restoring balance \\\\
+        Finally, update\_min\_y is called and makes sure that each node's min\_y value is valid \\\\
+        Therefore, $\forall n \in \mathbb{N}$, the insert function is valid for an AVL tree, S, with $n$ nodes \\\\
+        \textbf{Complexity $=O(log(n))$}: This insertion function follows the standard AVL insertion process which takes $O(log(n))$ to traverse through the tree. Both updates to min\_y and height are $O(1)$. Add these facts together, the total complexity for insertion is $O(log(n))$ \\
+        \par\noindent\rule{\textwidth}{0.5pt} \\
+        \texttt{delete(S, x, y)}: \\
+        \textbf{Correctness: } WTP: $\forall n \in \mathbb{N}^+$, after deleting a node with the key [x, y] into an AVL tree S with $n$ nodes, S will remain an AVL with the following properties:
+        \begin{enumerate}
+            \item well-ordering 
+            \item maintains balance factor of $\pm 1$ or 0 for all nodes
+            \item correct min\_y 
+        \end{enumerate}
+        Base Case: $n=1$ \\
+        Since $n=1$, S has 1 node \\
+        \\ If S.key = [x,y], then after deleting [x,y], S becomes NULL and trivially satisfies well-ordering, balance factor of $\pm 1$ or 0, and correct min\_y \\
+        Otherwise, S remains as a tree with a single node and also trivially satisfies:
+        \begin{enumerate}
+            \item well-ordering
+            \item balance factor = 0
+            \item min\_y = y
+        \end{enumerate}
+        Therefore, for $n=1$, S is still a correct AVL \\\\
+        Induction Step: \\
+        Assume that delete(S, x, y) functions correctly for any AVL tree with $n$ nodes [IH] \\
+        WTP: delete(S, x, y) is correct for any AVL tree, S, that has $n+1$ nodes \\\\
+        Consider deleting [x, y] from S \\
+        If S.x $>$ x or (S.x = x and S.y $>$ y), then recurse left, otherwise if S.x < x or (S.x = x and S.y < y), recurse right. If a match is found, the node will be deleted using a procedure depending on how many children the node has. These procedures are the standard ones from a regular AVL delete function, thus well-ordering is maintained, especially since we assume that S was already well ordered to begin with by [IH]. \\\\
+        While the deletion may make the tree unbalanced, a rebalanced function is called after the insertion, thereby restoring balance \\\\
+        Finally, update\_min\_y is called and makes sure that each node's min\_y value is valid \\\\
+        Therefore, $\forall n \in \mathbb{N}$, the delete function is valid for an AVL tree, S, with $n$ nodes \\\\
+        \textbf{Complexity: $= O(log(n))$}: This deletion function has a complexity of $O(log(n))$ because searching for the node with the key [x,y] take $O(log(n))$ time, replacing the node takes at most $O(log(n))$ time, height and min\_y updates is $O(1)$, and rebalancing take $O(log(n))$, thereby making this entire function $O(log(n))$
+        \par\noindent\rule{\textwidth}{0.5pt} \\
+        \texttt{eclipse(S, l, h):} \\
+        \textbf{Correctness:} WTP: for all $n \in \mathbb{N}$, eclipse(S, l, h) correctly finds an interval $[x,y] \in$ any AVL with a height $n$, S, that is contained in [l,h]. If there is none, it returns None \\
+        Base Case: $n=0$ \\
+        Since $n=0$, S=NULL, so eclipse returns NULL as wanted because an empty tree has no intervals \\
+        Therefore, the base case holds \\\\
+        Induction Step: \\
+        Assume for all $n \in \mathbb{N}$, eclipse will return the correct interval for any AVL tree with a height of $n$ [IH]\\
+        WTP: eclipse(S, l, h) works correct for an AVL tree, S,  with height n+1 \\\\
+        Consider finding an eclipse interval in S that is contained in [l, h]
+        \begin{itemize}
+            \item Case 1: if S.x $>=$ l and S.y $<=$ h, then we have found our interval and can return [x, y]
+            \item Case 2: if S.x $<$ l, then all the intervals in S.left have an x that is less than l, so those intervals cannot be contained in [l, h]. As a result, we must look in the right subtree of S (recurse right)
+            \item Case 3: if S.x $>=$ 1 and S.right.min\_y $<=$ h, then there could be a valid interval in the right subtree of S because there is some node that has a y that is less than h, which is why we need to recurse right
+            \item Case 4: if S.x $>$ l, then all the intervals in S.left will have a valid x, so we need to look left 
+            \item Case 5: if S.x $>=$ 1 and S.right.min\_y $>$ h, then there are no intervals in S.right that are contained in [l, h], so we must look in the left subtree of S
+        \end{itemize}
+        By the inductive hypothesis, eclipse(S.right, l, h) and eclipse(S.left, l, h) correctly return an interval if it exists. Since we always direct our search to the correct subtree, the function correctly finds an interval in [l,h] or returns NULL. \\\\
+        Thus, by structural induction, eclipse(S, l, h) is correct for all AVL trees \\\\
+        \textbf{Complexity $= O(log(n))$}: Since we know that S is an AVL, height(S) is $O(log(n))$. In the worst case, we will need to recurse through all levels which takes $O(log(n))$ time, while also checking min\_y which is $O(1)$. As a result, the eclipse function runs in $O(log(n))$ time
+        
+    \end{solutionorbox}
+\end{questions}
+
+
+% This insertion is correct because it functions almost exactly the same as the insert function is a regular AVL, with two small differences. Just as in a regular AVL, we go left if S.x has a bigger value than the x we are inserting. At the same time, we go right if S.x has a smaller value than the given x. However, unlike with AVLs, our ADT also sorts by another key value: y. In the case where S.x and the x we are given are the same, then we sort by the y value. We go left if S.y is greater than y and go right if S.y is smaller than y. That means that we sort the ADT by two values: x and y such that we sort by x first and then by y in the case where x's are equal. The other difference with this insert function is the fact that we update a new piece of information in the node: min_y. min_y isn't strictly needed for insertion, but will become important in later functions. After, we rebalance as normal 
+
+
+\end{document}
